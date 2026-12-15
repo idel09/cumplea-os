@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Feliz Cumpleaños, Mayra Ortiz Guerrero ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-1: #130412;
+      --bg-2: #2a0a25;
+      --bg-3: #441134;
+      --gold-light: #fff3d1;
+      --gold: #f4d078;
+      --gold-deep: #c9923b;
+      --rose-light: #ffe3ed;
+      --rose: #ff9ebc;
+      --rose-deep: #e85d88;
+      --card-bg: rgba(34, 8, 30, 0.88);
+      --border-gold: rgba(244, 208, 120, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      touch-action: manipulation;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--rose-light);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(145, 34, 93, 0.48), transparent 58%),
+        radial-gradient(circle at 15% 85%, rgba(244, 208, 120, 0.14), transparent 45%),
+        linear-gradient(165deg, var(--bg-1) 0%, var(--bg-2) 55%, #160516 100%);
+      user-select: none;
+    }
+
+    /* Lienzo ligero 60fps sin blur costoso */
+    canvas#skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ================================================================
+       PANTALLA DE APERTURA MOBILE-FIRST
+       ================================================================ */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 35%, #3d0f32 0%, #140412 85%);
+      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s;
+      will-change: opacity, transform;
+    }
+
+    .intro-screen.hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-kicker {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .intro-name {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.15rem, 9vw, 3.4rem);
+      line-height: 1.15;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+
+    /* Sobre compacto optimizado para GPU (solo transform/opacity) */
+    .seal-card {
+      position: relative;
+      width: min(280px, 78vw);
+      height: 176px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #5d1745, #340a27);
+      border: 1.5px solid rgba(244, 208, 120, 0.58);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      margin-bottom: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSlow 3.4s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .seal-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(175deg, #741f57, #4a1036);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      transform-origin: top center;
+      transition: transform 0.45s ease;
+    }
+
+    .seal-card.opening .seal-flap {
+      transform: rotateX(155deg);
+    }
+
+    .wax-badge {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #fff1be, #dfa747 60%, #996719 100%);
+      border: 2px solid rgba(255, 243, 209, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .wax-badge span {
+      font-family: "Great Vibes", cursive;
+      font-size: 2rem;
+      color: #4a2304;
+      transform: translateY(2px);
+    }
+
+    .open-cta {
+      background: linear-gradient(135deg, #f6d583, #e88aa8);
+      color: #27071b;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(244, 208, 120, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .open-cta:active {
+      transform: scale(0.96);
+    }
+
+    .intro-tip {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: rgba(255, 227, 237, 0.72);
+    }
+
+    /* ================================================================
+       FLUJO PRINCIPAL MOBILE-FIRST (100dvh, CERO SOLAPAMIENTOS)
+       ================================================================ */
+    .app-shell {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      min-height: 100dvh;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      will-change: opacity, transform;
+    }
+
+    .app-shell.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Barra superior integrada en flujo (nunca tapa la tarjeta) */
+    .action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .chip-action {
+      background: rgba(34, 8, 30, 0.84);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .chip-action:active {
+      transform: scale(0.95);
+    }
+
+    /* Tarjeta principal satinada (sin backdrop-filter para máxima fluidez) */
+    .celebration-card {
+      position: relative;
+      width: 100%;
+      padding: 22px 16px 20px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(244, 208, 120, 0.14), transparent 55%),
+        linear-gradient(170deg, rgba(58, 15, 48, 0.9), rgba(24, 6, 21, 0.94));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .celebration-card::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 19px;
+      border: 1px solid rgba(244, 208, 120, 0.16);
+      pointer-events: none;
+    }
+
+    .floral-badge {
+      position: absolute;
+      width: 58px;
+      height: auto;
+      opacity: 0.82;
+      pointer-events: none;
+    }
+
+    .floral-badge.tl { top: -2px; left: -2px; }
+    .floral-badge.br { bottom: -2px; right: -2px; transform: rotate(180deg); }
+
+    .eyebrow {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .headline {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 7.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.08;
+      background: linear-gradient(110deg, #fff6dd 12%, #f4d078 52%, #ffb6cd 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .honoree-title {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(2.15rem, 8.6vw, 3.35rem);
+      line-height: 1.16;
+      margin: 6px auto 8px;
+      color: #ffebf2;
+      text-shadow: 0 4px 18px rgba(232, 93, 136, 0.45);
+      animation: softScale 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes softScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.022); }
+    }
+
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+
+    .ornament-line::before,
+    .ornament-line::after {
+      content: "";
+      width: 50px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 208, 120, 0.7), transparent);
+    }
+
+    .dedication {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.04rem, 3.9vw, 1.2rem);
+      line-height: 1.5;
+      color: rgba(255, 240, 246, 0.94);
+      margin: 0 auto 14px;
+      max-width: 440px;
+    }
+
+    /* Pastel ligero SVG */
+    .cake-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 2px auto 12px;
+      cursor: pointer;
+    }
+
+    .cake-svg {
+      width: min(195px, 52vw);
+      height: auto;
+    }
+
+    .flame-outer {
+      transform-origin: center bottom;
+      animation: flickerLite 0.38s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flame-outer:nth-child(2) { animation-delay: 0.1s; }
+    .flame-outer:nth-child(3) { animation-delay: 0.2s; }
+    .flame-outer:nth-child(4) { animation-delay: 0.14s; }
+    .flame-outer:nth-child(5) { animation-delay: 0.24s; }
+
+    .candles-out .flame-outer {
+      opacity: 0;
+      transform: scale(0.1) translateY(-8px);
+    }
+
+    @keyframes flickerLite {
+      from { transform: scaleY(0.95) rotate(-2.5deg); }
+      to { transform: scaleY(1.06) rotate(2.5deg); }
+    }
+
+    .wish-pill {
+      margin-top: 6px;
+      background: linear-gradient(135deg, rgba(244, 208, 120, 0.2), rgba(232, 93, 136, 0.24));
+      border: 1px solid rgba(244, 208, 120, 0.52);
+      color: var(--gold-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .wish-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Deseos rápidos táctiles */
+    .wishes-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .wish-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(244, 208, 120, 0.24);
+      color: var(--rose-light);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .wish-chip:active {
+      background: rgba(244, 208, 120, 0.2);
+    }
+
+    /* ================================================================
+       REPRODUCTOR MUSICAL TÁCTIL (SIEMPRE ACCESIBLE CON EL PULGAR)
+       ================================================================ */
+    .player-dock {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 22px;
+      background: rgba(23, 5, 21, 0.92);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: linear-gradient(to top, var(--rose-deep), var(--gold));
+      transform-origin: bottom;
+      animation: eqLite 0.6s ease-in-out infinite alternate;
+      animation-play-state: paused;
+    }
+
+    .eq-bars.playing span {
+      animation-play-state: running;
+    }
+
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bars span:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes eqLite {
+      from { transform: scaleY(0.35); }
+      to { transform: scaleY(1); }
+    }
+
+    .track-lyric {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.25;
+      color: var(--gold-light);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 208, 120, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle-btn.play-main {
+      background: linear-gradient(135deg, #f4d078, #e85d88);
+      color: #24071b;
+      border: none;
+      font-weight: 700;
+    }
+
+    .circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Cuadrícula 2x2 táctil para cambiar entre las 4 canciones */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .track-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 227, 237, 0.16);
+      color: rgba(255, 232, 240, 0.84);
+      padding: 8px 8px;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .track-btn.active {
+      background: linear-gradient(135deg, rgba(244, 208, 120, 0.25), rgba(232, 93, 136, 0.28));
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .track-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tap-sky-hint {
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(255, 227, 237, 0.58);
+      padding-bottom: 2px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(29, 7, 26, 0.96);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 40;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal edición */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(12, 3, 12, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #270a22;
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .modal-box h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--rose);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(244, 208, 120, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .modal-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-cancel {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #f4d078, #e85d88);
+      color: #24071b;
+      font-weight: 600;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Pantalla de bienvenida táctil -->
+  <section class="intro-screen" id="introScreen">
+    <p class="intro-kicker">Una celebración especial para</p>
+    <h1 class="intro-name" id="introName">Mayra Ortiz Guerrero</h1>
+
+    <div class="seal-card" id="sealCard" role="button" tabindex="0" aria-label="Abrir tarjeta de cumpleaños">
+      <div class="seal-flap"></div>
+      <div class="wax-badge"><span>M</span></div>
+    </div>
+
+    <button class="open-cta" id="openBtn">✨ Toca para abrir tu sorpresa</button>
+    <p class="intro-tip">Incluye música y animación especial para celular</p>
+  </section>
+
+  <!-- Contenedor principal mobile-first -->
+  <div class="app-shell" id="appShell">
+    <header class="action-strip">
+      <button class="chip-action" id="fireworkBtn">🎆 Más fuegos</button>
+      <button class="chip-action" id="restartBtn">🎼 Repetir canción</button>
+      <button class="chip-action" id="editBtn">✏️ Editar</button>
+    </header>
+
+    <main class="celebration-card">
+      <!-- Flores ligeras en esquinas -->
+      <svg class="floral-badge tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 85 C16 48, 40 22, 86 12" fill="none" stroke="#f4d078" stroke-width="1.6" opacity="0.7" />
+        <circle cx="28" cy="28" r="11" fill="#e85d88" opacity="0.9" />
+        <circle cx="20" cy="23" r="7" fill="#ff9ebc" opacity="0.85" />
+        <circle cx="34" cy="20" r="7" fill="#ffb7ce" opacity="0.85" />
+        <circle cx="28" cy="28" r="4" fill="#fff3d1" />
+        <circle cx="56" cy="18" r="6" fill="#f4d078" opacity="0.8" />
+      </svg>
+      <svg class="floral-badge br" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 85 C16 48, 40 22, 86 12" fill="none" stroke="#f4d078" stroke-width="1.6" opacity="0.7" />
+        <circle cx="28" cy="28" r="11" fill="#e85d88" opacity="0.9" />
+        <circle cx="20" cy="23" r="7" fill="#ff9ebc" opacity="0.85" />
+        <circle cx="34" cy="20" r="7" fill="#ffb7ce" opacity="0.85" />
+        <circle cx="28" cy="28" r="4" fill="#fff3d1" />
+        <circle cx="56" cy="18" r="6" fill="#f4d078" opacity="0.8" />
+      </svg>
+
+      <p class="eyebrow">Hoy celebramos con cariño la vida de</p>
+      <h1 class="headline">¡Feliz Cumpleaños!</h1>
+      <div class="honoree-title" id="displayName">Mayra Ortiz Guerrero</div>
+      <div class="ornament-line">✦ ❦ ✦</div>
+
+      <p class="dedication" id="displayDedication">
+        Que la vida te regale amaneceres luminosos, metas cumplidas,
+        abrazos sinceros y motivos infinitos para sonreír. ¡Hoy celebramos tu luz y tu alegría!
+      </p>
+
+      <!-- Pastel interactivo -->
+      <div class="cake-box" id="cakeBox">
+        <svg class="cake-svg" viewBox="0 0 260 205" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="130" cy="188" rx="96" ry="10" fill="#d49b42" />
+          <ellipse cx="130" cy="185" rx="92" ry="8" fill="#fff0be" />
+
+          <rect x="46" y="136" width="168" height="46" rx="13" fill="#de4f7f" />
+          <path d="M46 148 Q64 160 82 148 T118 148 T154 148 T190 148 T214 148 L214 136 L46 136 Z" fill="#fff4e6" />
+
+          <rect x="68" y="96" width="124" height="42" rx="11" fill="#ef759e" />
+          <path d="M68 107 Q84 118 100 107 T132 107 T164 107 T192 107 L192 96 L68 96 Z" fill="#fff8f0" />
+
+          <rect x="90" y="60" width="80" height="38" rx="10" fill="#ff9ebc" />
+          <path d="M90 70 Q104 80 118 70 T146 70 T170 70 L170 60 L90 60 Z" fill="#ffffff" />
+
+          <!-- 5 velas -->
+          <rect x="100" y="32" width="6" height="28" rx="2" fill="#f4d078" />
+          <rect x="114" y="28" width="6" height="32" rx="2" fill="#ff6596" />
+          <rect x="127" y="24" width="6" height="36" rx="2" fill="#fff0be" />
+          <rect x="140" y="28" width="6" height="32" rx="2" fill="#ff6596" />
+          <rect x="154" y="32" width="6" height="28" rx="2" fill="#f4d078" />
+
+          <g id="flamesGroup">
+            <path class="flame-outer" d="M103 14 C107.5 20 107.5 26 103 29 C98.5 26 98.5 20 103 14 Z" fill="#ffb703" />
+            <path class="flame-outer" d="M117 10 C121.5 16 121.5 22 117 25 C112.5 22 112.5 16 117 10 Z" fill="#ffb703" />
+            <path class="flame-outer" d="M130 6 C134.5 12 134.5 18 130 21 C125.5 18 125.5 12 130 6 Z" fill="#ffb703" />
+            <path class="flame-outer" d="M143 10 C147.5 16 147.5 22 143 25 C138.5 22 138.5 16 143 10 Z" fill="#ffb703" />
+            <path class="flame-outer" d="M157 14 C161.5 20 161.5 26 157 29 C152.5 26 152.5 20 157 14 Z" fill="#ffb703" />
+          </g>
+        </svg>
+        <button class="wish-pill" id="candlesBtn">🕯️ Toca para soplar las velas</button>
+      </div>
+
+      <div class="wishes-row">
+        <button class="wish-chip" data-wish="Salud y bienestar infinito">🌸 Salud</button>
+        <button class="wish-chip" data-wish="Todos tus sueños cumplidos">✨ Sueños</button>
+        <button class="wish-chip" data-wish="Amor y alegría cada día">💖 Amor</button>
+      </div>
+    </main>
+
+    <!-- Consola musical inferior ergonómica para celular -->
+    <section class="player-dock" aria-label="Reproductor musical">
+      <div class="player-header">
+        <div class="now-playing">
+          <div class="eq-bars" id="eqBars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="track-lyric" id="lyricDisplay">🎻 Serenata para Mayra...</span>
+        </div>
+        <div class="player-controls">
+          <button class="circle-btn" id="prevBtn" aria-label="Canción anterior">◀</button>
+          <button class="circle-btn play-main" id="playPauseBtn" aria-label="Pausar o reproducir">❚❚</button>
+          <button class="circle-btn" id="nextBtn" aria-label="Siguiente canción">▶</button>
+        </div>
+      </div>
+
+      <div class="tracks-grid" id="tracksGrid">
+        <button class="track-btn active" data-track="0">🎻 Serenata para Mayra</button>
+        <button class="track-btn" data-track="1">🎂 Feliz Cumpleaños</button>
+        <button class="track-btn" data-track="2">🌸 Canon en Re</button>
+        <button class="track-btn" data-track="3">✨ Noche de Estrellas</button>
+      </div>
+    </section>
+
+    <p class="tap-sky-hint">Toca el fondo para lanzar fuegos artificiales ✨</p>
+  </div>
+
+  <!-- Modal edición -->
+  <div class="modal-bg" id="editModal">
+    <div class="modal-box">
+      <h3>Personalizar mensaje ✨</h3>
+      <div class="field">
+        <label for="nameInput">Nombre</label>
+        <input type="text" id="nameInput" maxlength="55" />
+      </div>
+      <div class="field">
+        <label for="msgInput">Dedicatoria</label>
+        <textarea id="msgInput" rows="3" maxlength="260"></textarea>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" id="cancelEditBtn">Cancelar</button>
+        <button class="btn-save" id="saveEditBtn">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE FESTEJADA
+    // =========================================================================
+    let honoreeName = "Mayra Ortiz Guerrero";
+    let dedicationMsg =
+      "Que la vida te regale amaneceres luminosos, metas cumplidas, abrazos sinceros y motivos infinitos para sonreír. ¡Hoy celebramos tu luz y tu alegría!";
+
+    const displayNameEl = document.getElementById("displayName");
+    const introNameEl = document.getElementById("introName");
+    const displayDedicationEl = document.getElementById("displayDedication");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._id);
+      showToast._id = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function syncUI() {
+      displayNameEl.textContent = honoreeName;
+      introNameEl.textContent = honoreeName;
+      displayDedicationEl.textContent = dedicationMsg;
+      document.title = `Feliz Cumpleaños, ${honoreeName} ✨`;
+    }
+    syncUI();
+
+    // =========================================================================
+    // MOTOR CANVAS ULTRA LIGERO PARA CELULAR (SIN SHADOWBLUR COSTOSO)
+    // =========================================================================
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d", { alpha: true });
+
+    function resizeSky() {
+      // DPR máximo 1.5 para nitidez sin sobrecargar GPUs móviles
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeSky();
+    window.addEventListener("resize", resizeSky);
+
+    const vw = () => window.innerWidth;
+    const vh = () => window.innerHeight;
+
+    const stars = Array.from({ length: 48 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.7 + Math.random() * 1.2,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.02 + Math.random() * 0.025,
+    }));
+
+    const petals = Array.from({ length: 16 }, () => ({
+      x: Math.random() * vw(),
+      y: Math.random() * vh(),
+      size: 5 + Math.random() * 5,
+      vy: 0.55 + Math.random() * 0.7,
+      vx: (Math.random() - 0.5) * 0.4,
+      sway: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.025,
+      color: Math.random() > 0.35 ? "#ff9ebc" : "#f4d078",
+      alpha: 0.35 + Math.random() * 0.35,
+    }));
+
+    const palettes = [
+      ["#fff3d1", "#f4d078", "#ff9ebc"],
+      ["#ffd6e4", "#ff7aa2", "#fff3d1"],
+      ["#f4d078", "#e85d88", "#e0aaff"],
+    ];
+
+    const sparks = [];
+    const rockets = [];
+    let celebrationOn = false;
+
+    function launchRocket(tx, ty) {
+      if (rockets.length > 6) return;
+      const sx = tx + (Math.random() - 0.5) * 50;
+      const sy = vh() + 10;
+      const steps = 22;
+      rockets.push({
+        x: sx,
+        y: sy,
+        vx: (tx - sx) / steps,
+        vy: (ty - sy) / steps,
+        stepsLeft: steps,
+        pal: palettes[Math.floor(Math.random() * palettes.length)],
+      });
+    }
+
+    function burstFirework(x, y, pal, isHeart = false) {
+      // Límite máximo de partículas para mantener 60fps constantes en celular
+      if (sparks.length > 140) sparks.splice(0, 45);
+      const count = isHeart ? 36 : 38;
+      for (let i = 0; i < count; i++) {
+        let vx, vy;
+        if (isHeart) {
+          const t = (Math.PI * 2 * i) / count;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          const s = 0.21;
+          vx = hx * s;
+          vy = hy * s;
+        } else {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const speed = (i % 2 === 0 ? 1 : 0.6) * (2.2 + Math.random() * 3.1);
+          vx = Math.cos(angle) * speed;
+          vy = Math.sin(angle) * speed;
+        }
+        sparks.push({
+          x,
+          y,
+          px: x,
+          py: y,
+          vx,
+          vy,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.01,
+          color: pal[i % pal.length],
+          size: 1.8 + Math.random() * 1.4,
+        });
+      }
+    }
+
+    function salvo() {
+      const points = [
+        [0.24, 0.22, false],
+        [0.5, 0.17, true],
+        [0.76, 0.22, false],
+      ];
+      points.forEach(([rx, ry, heart], i) => {
+        setTimeout(() => {
+          if (heart) burstFirework(vw() * rx, vh() * ry, palettes[1], true);
+          else launchRocket(vw() * rx, vh() * ry);
+        }, i * 220);
+      });
+    }
+
+    function tickCanvas() {
+      const w = vw();
+      const h = vh();
+      ctx.clearRect(0, 0, w, h);
+
+      for (const s of stars) {
+        s.phase += s.speed;
+        const a = 0.22 + 0.55 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(255, 243, 209, ${a.toFixed(2)})`;
+        ctx.fillRect(s.x * w, s.y * h, s.r * 1.6, s.r * 1.6);
+      }
+
+      for (const p of petals) {
+        p.sway += 0.025;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.sway) * 0.4;
+        p.rot += p.vRot;
+        if (p.y > h + 16) {
+          p.y = -16;
+          p.x = Math.random() * w;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        const px = r.x;
+        const py = r.y;
+        r.x += r.vx;
+        r.y += r.vy;
+        r.stepsLeft--;
+
+        ctx.strokeStyle = "#fff3d1";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(r.x, r.y);
+        ctx.stroke();
+
+        if (r.stepsLeft <= 0) {
+          burstFirework(r.x, r.y, r.pal, Math.random() > 0.7);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.px = sp.x;
+        sp.py = sp.y;
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.05;
+        sp.vx *= 0.98;
+        sp.vy *= 0.98;
+        sp.alpha -= sp.decay;
+
+        if (sp.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        ctx.globalAlpha = sp.alpha;
+        ctx.strokeStyle = sp.color;
+        ctx.lineWidth = sp.size;
+        ctx.beginPath();
+        ctx.moveTo(sp.px, sp.py);
+        ctx.lineTo(sp.x, sp.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(tickCanvas);
+    }
+    tickCanvas();
+
+    setInterval(() => {
+      if (celebrationOn && !document.hidden) {
+        launchRocket(vw() * (0.18 + Math.random() * 0.64), vh() * (0.14 + Math.random() * 0.28));
+      }
+    }, 2600);
+
+    document.addEventListener("pointerdown", (e) => {
+      if (!celebrationOn) return;
+      if (e.target.closest("button, .celebration-card, .player-dock, .modal-box, .seal-card")) return;
+      burstFirework(e.clientX, e.clientY, palettes[Math.floor(Math.random() * palettes.length)], Math.random() > 0.6);
+    });
+
+    // =========================================================================
+    // MOTOR MUSICAL POLIFÓNICO OPTIMIZADO PARA CELULAR (4 CANCIONES)
+    // =========================================================================
+    const FREQ = {
+      D2: 73.42, E2: 82.41, F2: 87.31, "F#2": 92.50, G2: 98.00, A2: 110.00, Bb2: 116.54, B2: 123.47,
+      C3: 130.81, "C#3": 138.59, D3: 146.83, E3: 164.81, F3: 174.61, "F#3": 185.00, G3: 196.00, "G#3": 207.65, A3: 220.00, Bb3: 233.08, B3: 246.94,
+      C4: 261.63, "C#4": 277.18, D4: 293.66, E4: 329.63, F4: 349.23, "F#4": 369.99, G4: 392.00, "G#4": 415.30, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, "C#5": 554.37, D5: 587.33, E5: 659.25, F5: 698.46, "F#5": 739.99, G5: 783.99, "G#5": 830.61, A5: 880.00, Bb5: 932.33, B5: 987.77,
+      C6: 1046.50, D6: 1174.66, E6: 1318.51,
+    };
+
+    const TRACKS = [
+      { id: "serenata", label: "🎻 Serenata para Mayra" },
+      { id: "cumple", label: "🎂 Feliz Cumpleaños" },
+      { id: "canon", label: "🌸 Canon en Re" },
+      { id: "estrellas", label: "✨ Noche de Estrellas" },
+    ];
+
+    let audioCtx = null;
+    let masterGain = null;
+    let dryBus = null;
+    let wetBus = null;
+    let songBus = null;
+    let activeSources = [];
+    let songTimers = [];
+    let schedulerInterval = null;
+    let isPlaying = false;
+    let currentTrack = 0;
+
+    const eqBars = document.getElementById("eqBars");
+    const lyricDisplay = document.getElementById("lyricDisplay");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    function buildLightImpulse(ctx, seconds = 1.6, decay = 2.8) {
+      const rate = ctx.sampleRate;
+      const len = Math.floor(rate * seconds);
+      const buf = ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        }
+      }
+      return buf;
+    }
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.88;
+
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.ratio.value = 3.5;
+
+        dryBus = audioCtx.createGain();
+        dryBus.gain.value = 0.72;
+
+        wetBus = audioCtx.createGain();
+        wetBus.gain.value = 0.38;
+
+        const reverb = audioCtx.createConvolver();
+        reverb.buffer = buildLightImpulse(audioCtx, 1.6, 2.8);
+
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 2200;
+
+        dryBus.connect(comp);
+        wetBus.connect(reverb);
+        reverb.connect(lp);
+        lp.connect(comp);
+
+        comp.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playPianoNote(freq, start, dur, vel = 0.2, pan = 0) {
+      if (!songBus || !freq) return;
+      const panner = audioCtx.createStereoPanner();
+      panner.pan.value = pan;
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(vel, start + 0.015);
+      env.gain.exponentialRampToValueAtTime(vel * 0.44, start + dur * 0.45);
+      env.gain.exponentialRampToValueAtTime(0.0001, start + dur + 0.25);
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, start);
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, start);
+      g2.gain.value = 0.26;
+
+      osc1.connect(env);
+      osc2.connect(g2);
+      g2.connect(env);
+      env.connect(panner);
+      panner.connect(songBus);
+
+      osc1.start(start);
+      osc2.start(start);
+      osc1.stop(start + dur + 0.28);
+      osc2.stop(start + dur + 0.28);
+      activeSources.push(osc1, osc2);
+    }
+
+    function playLyricalLead(freq, start, dur, vel = 0.13) {
+      if (!songBus || !freq) return;
+      const osc1 = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      const env = audioCtx.createGain();
+
+      osc1.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, start);
+
+      lfo.type = "sine";
+      lfo.frequency.value = 5.0;
+      lfoGain.gain.setValueAtTime(0.2, start);
+      lfoGain.gain.linearRampToValueAtTime(2.8, start + Math.min(0.4, dur * 0.5));
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc1.frequency);
+
+      filter.type = "lowpass";
+      filter.frequency.value = 1950;
+
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(vel, start + Math.min(0.12, dur * 0.25));
+      env.gain.setValueAtTime(vel * 0.85, start + dur * 0.72);
+      env.gain.exponentialRampToValueAtTime(0.0001, start + dur + 0.2);
+
+      osc1.connect(filter);
+      filter.connect(env);
+      env.connect(songBus);
+
+      osc1.start(start);
+      lfo.start(start);
+      osc1.stop(start + dur + 0.25);
+      lfo.stop(start + dur + 0.25);
+      activeSources.push(osc1, lfo);
+    }
+
+    function playCrystalBell(freq, start, dur, vel = 0.09, pan = 0.15) {
+      if (!songBus || !freq) return;
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+      const panner = audioCtx.createStereoPanner();
+      const env = audioCtx.createGain();
+
+      panner.pan.value = pan;
+      osc1.type = "sine";
+      osc1.frequency.setValueAtTime(freq, start);
+      osc2.type = "sine";
+      osc2.frequency.setValueAtTime(freq * 2, start);
+      g2.gain.value = 0.2;
+
+      env.gain.setValueAtTime(0.0001, start);
+      env.gain.linearRampToValueAtTime(vel, start + 0.012);
+      env.gain.exponentialRampToValueAtTime(0.0001, start + dur + 0.35);
+
+      osc1.connect(env);
+      osc2.connect(g2);
+      g2.connect(env);
+      env.connect(panner);
+      panner.connect(songBus);
+
+      osc1.start(start);
+      osc2.start(start);
+      osc1.stop(start + dur + 0.4);
+      osc2.stop(start + dur + 0.4);
+      activeSources.push(osc1, osc2);
+    }
+
+    function playStringPad(notes, start, dur, vel = 0.038) {
+      if (!songBus) return;
+      notes.forEach((n) => {
+        const freq = FREQ[n];
+        if (!freq) return;
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const env = audioCtx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, start);
+        filter.type = "lowpass";
+        filter.frequency.value = 820;
+
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.linearRampToValueAtTime(vel, start + Math.min(0.45, dur * 0.35));
+        env.gain.setValueAtTime(vel * 0.85, start + dur * 0.72);
+        env.gain.exponentialRampToValueAtTime(0.0001, start + dur + 0.32);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(songBus);
+
+        osc.start(start);
+        osc.stop(start + dur + 0.38);
+        activeSources.push(osc);
+      });
+    }
+
+    function playHarpArp(notes, start, step = 0.1, dur = 1.5, vel = 0.075) {
+      notes.forEach((n, idx) => {
+        const pan = -0.4 + (idx / Math.max(1, notes.length - 1)) * 0.8;
+        playCrystalBell(FREQ[n], start + idx * step, dur, vel, pan);
+      });
+    }
+
+    function playPianoArpBar(notes, start, stepSec, noteDur, vel = 0.1) {
+      notes.forEach((n, idx) => {
+        playPianoNote(FREQ[n], start + idx * stepSec, noteDur, vel * (idx === 0 ? 1.2 : 0.88), -0.2 + idx * 0.1);
+      });
+    }
+
+    function buildSerenataEvents() {
+      const beat = 0.54;
+      const bars = [
+        { arp: ["C3", "G3", "B3", "E4"], pad: ["C3", "E3", "G3"], mel: [[0, "E5", 1.5], [1.5, "D5", 0.5], [2, "C5", 1]], lyric: `🎻 Serenata para ${honoreeName}...` },
+        { arp: ["B2", "G3", "D4", "G4"], pad: ["B2", "D3", "G3"], mel: [[0, "B4", 2], [2, "G4", 1]] },
+        { arp: ["A2", "E3", "C4", "G4"], pad: ["A2", "C3", "E3"], mel: [[0, "A4", 1.5], [1.5, "B4", 0.5], [2, "C5", 1]], lyric: "✨ Que cada día brille tu sonrisa..." },
+        { arp: ["E2", "B2", "G3", "D4"], pad: ["E3", "G3", "B3"], mel: [[0, "B4", 3]] },
+
+        { arp: ["F2", "C3", "A3", "E4"], pad: ["F3", "A3", "C4"], mel: [[0, "A4", 1.5], [1.5, "B4", 0.5], [2, "C5", 1]], lyric: "🌸 Con cariño y los mejores deseos..." },
+        { arp: ["E2", "C3", "G3", "E4"], pad: ["E3", "G3", "C4"], mel: [[0, "G4", 2], [2, "E4", 1]] },
+        { arp: ["D2", "A2", "F3", "C4"], pad: ["D3", "F3", "A3"], mel: [[0, "F4", 1], [1, "G4", 1], [2, "A4", 1]] },
+        { arp: ["G2", "D3", "F3", "B3"], pad: ["G3", "B3", "D4"], mel: [[0, "G4", 3]] },
+
+        { arp: ["C3", "G3", "B3", "E4"], pad: ["C3", "E3", "G3"], mel: [[0, "E5", 1.5], [1.5, "F5", 0.5], [2, "G5", 1]], lyric: `💖 ¡Feliz vuelta al sol, ${honoreeName}!` },
+        { arp: ["B2", "G3", "D4", "B4"], pad: ["B2", "D3", "G3"], mel: [[0, "D5", 2], [2, "B4", 1]] },
+        { arp: ["A2", "E3", "C4", "G4"], pad: ["A2", "C3", "E3"], mel: [[0, "C5", 1.5], [1.5, "D5", 0.5], [2, "E5", 1]] },
+        { arp: ["F2", "C3", "A3", "E4"], pad: ["F3", "A3", "C4"], mel: [[0, "A4", 2], [2, "C5", 1]] },
+
+        { arp: ["D2", "A2", "F3", "C4"], pad: ["D3", "F3", "A3"], mel: [[0, "F5", 1], [1, "E5", 1], [2, "D5", 1]], lyric: "🥂 Salud, amor y sueños cumplidos..." },
+        { arp: ["G2", "E3", "G3", "C4"], pad: ["C3", "E3", "G3"], mel: [[0, "E5", 2], [2, "C5", 1]] },
+        { arp: ["G2", "D3", "F3", "B3"], pad: ["G3", "B3", "D4"], mel: [[0, "D5", 2], [2, "B4", 1]] },
+        { arp: ["C3", "G3", "D4", "B4"], pad: ["C3", "E3", "G3"], mel: [[0, "C5", 3.5]], finalHarp: ["C4", "E4", "G4", "B4", "D5", "E5", "G5", "C6"] },
+      ];
+
+      const queue = [];
+      bars.forEach((bar, bIdx) => {
+        const bt = bIdx * 3 * beat;
+        queue.push({
+          t: bt,
+          run: (s) => {
+            if (bar.lyric) lyricDisplay.textContent = bar.lyric;
+            playPianoArpBar(bar.arp, s, beat * 0.52, beat * 1.9, 0.1);
+            playStringPad(bar.pad, s, beat * 2.8, 0.038);
+          },
+        });
+        bar.mel.forEach(([off, note, dur]) => {
+          queue.push({
+            t: bt + off * beat,
+            run: (s) => {
+              playLyricalLead(FREQ[note], s, dur * beat * 1.02, 0.13);
+              playCrystalBell(FREQ[note], s, dur * beat * 1.15, 0.05, 0.2);
+            },
+          });
+        });
+        if (bar.finalHarp) {
+          queue.push({ t: bt + 0.2, run: (s) => playHarpArp(bar.finalHarp, s, 0.11, 2.0, 0.08) });
+        }
+      });
+      return { queue, duration: bars.length * 3 * beat + 1.4 };
+    }
+
+    function buildCumpleEvents() {
+      const beat = 0.52;
+      const mOff = 2.4;
+      const events = [
+        { b: 0.0, note: "C4", d: 0.75, lyric: "🎂 Cumpleaños feliz..." },
+        { b: 0.75, note: "C4", d: 0.25 },
+        { b: 1.0, note: "D4", d: 1.0, arp: ["F2", "C3", "A3", "E4"], pad: ["F3", "A3", "C4"] },
+        { b: 2.0, note: "C4", d: 1.0 },
+        { b: 3.0, note: "F4", d: 1.0 },
+        { b: 4.0, note: "E4", d: 2.0, arp: ["C3", "G3", "Bb3", "E4"], pad: ["G3", "Bb3", "C4"], lyric: "✨ Te deseamos a ti..." },
+        { b: 6.0, note: "C4", d: 0.75 },
+        { b: 6.75, note: "C4", d: 0.25 },
+        { b: 7.0, note: "D4", d: 1.0, arp: ["C3", "G3", "Bb3", "D4"], pad: ["G3", "Bb3", "D4"] },
+        { b: 8.0, note: "C4", d: 1.0 },
+        { b: 9.0, note: "G4", d: 1.0 },
+        { b: 10.0, note: "F4", d: 2.0, arp: ["F2", "C3", "A3", "E4"], pad: ["F3", "A3", "C4"], lyric: "🌸 Que los cumplas feliz..." },
+        { b: 12.0, note: "C4", d: 0.75 },
+        { b: 12.75, note: "C4", d: 0.25 },
+        { b: 13.0, note: "C5", d: 1.0, arp: ["D3", "A3", "C4", "F4"], pad: ["D3", "F3", "A3"], lyric: `💖 ¡Feliz cumpleaños, ${honoreeName}!` },
+        { b: 14.0, note: "A4", d: 1.0 },
+        { b: 15.0, note: "F4", d: 1.0 },
+        { b: 16.0, note: "E4", d: 1.0, arp: ["G2", "D3", "Bb3", "F4"], pad: ["G3", "Bb3", "D4"] },
+        { b: 17.0, note: "D4", d: 2.0 },
+        { b: 19.0, note: "Bb4", d: 0.75, lyric: "🥂 ¡Que seas siempre muy feliz!" },
+        { b: 19.75, note: "Bb4", d: 0.25 },
+        { b: 20.0, note: "A4", d: 1.0, arp: ["Bb2", "F3", "A3", "D4"], pad: ["Bb3", "D4", "F4"] },
+        { b: 21.0, note: "F4", d: 1.0 },
+        { b: 22.0, note: "G4", d: 1.0, arp: ["C3", "G3", "Bb3", "D4"] },
+        { b: 23.0, note: "F4", d: 3.4, arp: ["F2", "C3", "G3", "A3"], pad: ["F3", "A3", "C4"], finalHarp: true, lyric: `🎂✨ ¡Felicidades, ${honoreeName}!` },
+      ];
+
+      const queue = [
+        {
+          t: 0,
+          run: (s) => {
+            lyricDisplay.textContent = "🎂 Preludio: Feliz Cumpleaños...";
+            playStringPad(["F3", "A3", "C4"], s, 2.1, 0.038);
+            playHarpArp(["F3", "C4", "E4", "G4", "A4", "C5"], s, 0.11, 1.6, 0.08);
+          },
+        },
+      ];
+
+      events.forEach((ev) => {
+        queue.push({
+          t: mOff + ev.b * beat,
+          run: (s) => {
+            if (ev.lyric) lyricDisplay.textContent = ev.lyric;
+            const d = ev.d * beat;
+            playPianoNote(FREQ[ev.note], s, d * 1.08, 0.21, 0);
+            playLyricalLead(FREQ[ev.note], s, d * 0.95, 0.08);
+            if (ev.arp) playPianoArpBar(ev.arp, s, beat * 0.46, beat * 1.8, 0.095);
+            if (ev.pad) playStringPad(ev.pad, s, beat * 2.6, 0.036);
+            if (ev.finalHarp) playHarpArp(["F4", "A4", "C5", "E5", "G5", "C6"], s + 0.2, 0.11, 2.0, 0.08);
+          },
+        });
+      });
+
+      return { queue, duration: mOff + 27.2 * beat };
+    }
+
+    function buildCanonEvents() {
+      const beat = 0.72;
+      const chords = [
+        { arp: ["D3", "A3", "F#4"], pad: ["D3", "A3", "D4"] },
+        { arp: ["A2", "E3", "C#4"], pad: ["A2", "E3", "A3"] },
+        { arp: ["B2", "F#3", "D4"], pad: ["B2", "F#3", "B3"] },
+        { arp: ["F#2", "C#3", "A3"], pad: ["F#3", "A3", "C#4"] },
+        { arp: ["G2", "D3", "B3"], pad: ["G3", "B3", "D4"] },
+        { arp: ["D3", "A3", "F#4"], pad: ["D3", "F#3", "A3"] },
+        { arp: ["G2", "D3", "B3"], pad: ["G3", "B3", "D4"] },
+        { arp: ["A2", "E3", "C#4"], pad: ["A2", "E3", "A3"] },
+      ];
+
+      const cycles = [
+        {
+          lyric: "🌸 Canon en Re: Arpa y Cuerdas...",
+          notes: [["F#5", 2], ["E5", 2], ["D5", 2], ["C#5", 2], ["B4", 2], ["A4", 2], ["B4", 2], ["C#5", 2]],
+        },
+        {
+          lyric: `✨ Armonía luminosa para ${honoreeName}...`,
+          notes: [["D5", 2], ["C#5", 2], ["B4", 2], ["A4", 2], ["G4", 2], ["F#4", 2], ["G4", 2], ["E4", 2]],
+        },
+        {
+          lyric: "🎻 Cuerdas y arpa en movimiento...",
+          notes: [
+            ["D5", 0.5], ["F#5", 0.5], ["A5", 0.5], ["F#5", 0.5],
+            ["E5", 0.5], ["C#5", 0.5], ["A4", 0.5], ["C#5", 0.5],
+            ["D5", 0.5], ["B4", 0.5], ["F#4", 0.5], ["B4", 0.5],
+            ["C#5", 0.5], ["A4", 0.5], ["F#4", 0.5], ["A4", 0.5],
+            ["B4", 0.5], ["G4", 0.5], ["D5", 0.5], ["B4", 0.5],
+            ["A4", 0.5], ["F#4", 0.5], ["D5", 0.5], ["A4", 0.5],
+            ["B4", 0.5], ["G4", 0.5], ["D5", 0.5], ["G5", 0.5],
+            ["E5", 0.5], ["C#5", 0.5], ["A4", 0.5], ["E5", 0.5],
+          ],
+        },
+        {
+          lyric: `💖 Celebremos tu vida, ${honoreeName}...`,
+          notes: [
+            ["F#5", 0.5], ["D5", 0.5], ["E5", 0.5], ["F#5", 0.5],
+            ["E5", 0.5], ["C#5", 0.5], ["D5", 0.5], ["E5", 0.5],
+            ["D5", 0.5], ["B4", 0.5], ["C#5", 0.5], ["D5", 0.5],
+            ["A4", 0.5], ["F#4", 0.5], ["G4", 0.5], ["A4", 0.5],
+            ["B4", 0.5], ["G4", 0.5], ["A4", 0.5], ["B4", 0.5],
+            ["A4", 0.5], ["F#4", 0.5], ["G4", 0.5], ["A4", 0.5],
+            ["B4", 0.5], ["G4", 0.5], ["A4", 0.5], ["B4", 0.5],
+            ["C#5", 0.5], ["A4", 0.5], ["B4", 0.5], ["C#5", 0.5],
+          ],
+        },
+      ];
+
+      const queue = [];
+      let cursorBeat = 0;
+
+      cycles.forEach((cyc, cIdx) => {
+        const cycStartBeat = cursorBeat;
+        queue.push({ t: cycStartBeat * beat, run: () => { lyricDisplay.textContent = cyc.lyric; } });
+
+        chords.forEach((ch, idx) => {
+          const chBeat = cycStartBeat + idx * 2;
+          queue.push({
+            t: chBeat * beat,
+            run: (s) => {
+              playPianoArpBar(ch.arp, s, beat * 0.5, beat * 1.7, 0.09);
+              if (cIdx >= 1) playStringPad(ch.pad, s, beat * 1.85, 0.034);
+            },
+          });
+        });
+
+        let nOff = 0;
+        cyc.notes.forEach(([note, dBeats]) => {
+          const nBeat = cycStartBeat + nOff;
+          queue.push({
+            t: nBeat * beat,
+            run: (s) => {
+              const nd = dBeats * beat;
+              if (cIdx < 2) {
+                playLyricalLead(FREQ[note], s, nd * 0.96, 0.125);
+              } else {
+                playCrystalBell(FREQ[note], s, nd * 0.95, 0.1, 0.14);
+                playPianoNote(FREQ[note], s, nd * 0.85, 0.095, -0.14);
+              }
+            },
+          });
+          nOff += dBeats;
+        });
+
+        cursorBeat += 16;
+      });
+
+      queue.push({
+        t: cursorBeat * beat,
+        run: (s) => {
+          playStringPad(["D3", "F#3", "A3"], s, 2.3, 0.04);
+          playHarpArp(["D4", "F#4", "A4", "D5", "F#5", "A5"], s, 0.12, 2.1, 0.085);
+        },
+      });
+
+      return { queue, duration: cursorBeat * beat + 2.7 };
+    }
+
+    function buildEstrellasEvents() {
+      const beat = 0.58;
+      const bars = [
+        { arp: ["A2", "E3", "B3", "C4", "G4"], mel: [[0, "E5", 1], [1, "B4", 1], [2, "C5", 1]], lyric: "✨ Noche de Estrellas (Caja Musical)..." },
+        { arp: ["F2", "C3", "A3", "E4", "A4"], mel: [[0, "A4", 2], [2, "C5", 1]] },
+        { arp: ["D2", "A2", "F3", "C4", "F4"], mel: [[0, "D5", 1], [1, "E5", 1], [2, "F5", 1]], lyric: `🌙 Dulces sueños y alegría, ${honoreeName}...` },
+        { arp: ["E2", "B2", "G#3", "D4", "E4"], mel: [[0, "E5", 3]] },
+
+        { arp: ["A2", "E3", "G3", "C4", "E4"], mel: [[0, "A5", 1.5], [1.5, "G5", 0.5], [2, "E5", 1]], lyric: "💫 Que cada estrella cumpla un deseo..." },
+        { arp: ["D2", "A2", "F3", "C4", "F4"], mel: [[0, "F5", 1.5], [1.5, "E5", 0.5], [2, "D5", 1]] },
+        { arp: ["B2", "F3", "A3", "D4", "G#4"], mel: [[0, "C5", 1], [1, "B4", 1], [2, "G#4", 1]] },
+        { arp: ["A2", "E3", "B3", "C4", "E4"], mel: [[0, "A4", 3.5]], finalHarp: ["A4", "B4", "C5", "E5", "A5", "B5", "E6"] },
+      ];
+
+      const queue = [];
+      bars.forEach((bar, bIdx) => {
+        const bt = bIdx * 3 * beat;
+        queue.push({
+          t: bt,
+          run: (s) => {
+            if (bar.lyric) lyricDisplay.textContent = bar.lyric;
+            bar.arp.forEach((n, idx) => {
+              playCrystalBell(FREQ[n] * 2, s + idx * beat * 0.48, beat * 1.65, 0.055, -0.3 + idx * 0.14);
+            });
+          },
+        });
+        bar.mel.forEach(([off, note, dur]) => {
+          queue.push({
+            t: bt + off * beat,
+            run: (s) => {
+              const nd = dur * beat;
+              playCrystalBell(FREQ[note] * 2, s, nd * 1.3, 0.11, 0.1);
+              playPianoNote(FREQ[note], s, nd * 1.05, 0.1, -0.1);
+            },
+          });
+        });
+        if (bar.finalHarp) {
+          queue.push({ t: bt + 0.15, run: (s) => playHarpArp(bar.finalHarp, s, 0.12, 2.0, 0.08) });
+        }
+      });
+
+      return { queue, duration: bars.length * 3 * beat + 1.4 };
+    }
+
+    function updateTrackButtons() {
+      document.querySelectorAll("#tracksGrid .track-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.track) === currentTrack);
+      });
+    }
+
+    function playCurrentTrack() {
+      stopSong();
+      initAudio();
+      updateTrackButtons();
+
+      songBus = audioCtx.createGain();
+      songBus.gain.value = 1;
+      songBus.connect(dryBus);
+      songBus.connect(wetBus);
+
+      isPlaying = true;
+      eqBars.classList.add("playing");
+      playPauseBtn.textContent = "❚❚";
+
+      let track;
+      if (currentTrack === 0) track = buildSerenataEvents();
+      else if (currentTrack === 1) track = buildCumpleEvents();
+      else if (currentTrack === 2) track = buildCanonEvents();
+      else track = buildEstrellasEvents();
+
+      const queue = track.queue.sort((a, b) => a.t - b.t);
+      const origin = audioCtx.currentTime + 0.08;
+      let cursor = 0;
+
+      function pump() {
+        if (!isPlaying || !audioCtx) return;
+        const horizon = audioCtx.currentTime - origin + 0.35;
+        while (cursor < queue.length && queue[cursor].t <= horizon) {
+          const ev = queue[cursor];
+          ev.run(Math.max(audioCtx.currentTime + 0.01, origin + ev.t));
+          cursor++;
+        }
+        if (activeSources.length > 50) {
+          activeSources = activeSources.slice(-30);
+        }
+      }
+
+      pump();
+      schedulerInterval = setInterval(pump, 85);
+
+      songTimers.push(
+        setTimeout(() => {
+          if (isPlaying) {
+            burstFirework(vw() * 0.5, vh() * 0.2, palettes[0], true);
+            currentTrack = (currentTrack + 1) % TRACKS.length;
+            playCurrentTrack();
+          }
+        }, track.duration * 1000)
+      );
+    }
+
+    function stopSong() {
+      if (schedulerInterval) {
+        clearInterval(schedulerInterval);
+        schedulerInterval = null;
+      }
+      songTimers.forEach((t) => clearTimeout(t));
+      songTimers = [];
+      if (songBus && audioCtx) {
+        const oldBus = songBus;
+        const oldSources = activeSources;
+        songBus = null;
+        activeSources = [];
+        try {
+          oldBus.gain.setValueAtTime(oldBus.gain.value, audioCtx.currentTime);
+          oldBus.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.04);
+          setTimeout(() => {
+            oldSources.forEach((s) => { try { s.stop(); } catch (_) {} });
+            try { oldBus.disconnect(); } catch (_) {}
+          }, 50);
+        } catch (_) {}
+      }
+      isPlaying = false;
+      eqBars.classList.remove("playing");
+      playPauseBtn.textContent = "▶";
+    }
+
+    // =========================================================================
+    // CONTROLES E INTERACCIÓN TÁCTIL
+    // =========================================================================
+    const introScreen = document.getElementById("introScreen");
+    const sealCard = document.getElementById("sealCard");
+    const appShell = document.getElementById("appShell");
+
+    function startApp() {
+      sealCard.classList.add("opening");
+      initAudio();
+      setTimeout(() => {
+        introScreen.classList.add("hidden");
+        appShell.classList.add("visible");
+        celebrationOn = true;
+        salvo();
+        playCurrentTrack();
+      }, 360);
+    }
+
+    document.getElementById("openBtn").addEventListener("click", startApp);
+    sealCard.addEventListener("click", startApp);
+    sealCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        startApp();
+      }
+    });
+
+    function selectTrack(idx) {
+      currentTrack = (idx + TRACKS.length) % TRACKS.length;
+      playCurrentTrack();
+      showToast(`🎶 ${TRACKS[currentTrack].label}`);
+    }
+
+    document.querySelectorAll("#tracksGrid .track-btn").forEach((btn) => {
+      btn.addEventListener("click", () => selectTrack(Number(btn.dataset.track)));
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => selectTrack(currentTrack - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => selectTrack(currentTrack + 1));
+
+    playPauseBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        stopSong();
+        lyricDisplay.textContent = "⏸️ Música en pausa";
+      } else {
+        playCurrentTrack();
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      playCurrentTrack();
+      salvo();
+    });
+
+    document.getElementById("fireworkBtn").addEventListener("click", salvo);
+
+    // Soplar / reencender velas
+    const flamesGroup = document.getElementById("flamesGroup");
+    const candlesBtn = document.getElementById("candlesBtn");
+    let lit = true;
+
+    function toggleCandles() {
+      lit = !lit;
+      if (!lit) {
+        flamesGroup.classList.add("candles-out");
+        candlesBtn.textContent = "🔥 Volver a encender velas";
+        salvo();
+        showToast(`¡Deseo pedido para ${honoreeName}! ✨`);
+      } else {
+        flamesGroup.classList.remove("candles-out");
+        candlesBtn.textContent = "🕯️ Toca para soplar las velas";
+      }
+    }
+
+    document.getElementById("cakeBox").addEventListener("click", (e) => {
+      if (e.target !== candlesBtn) toggleCandles();
+    });
+    candlesBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCandles();
+    });
+
+    // Deseos rápidos
+    document.querySelectorAll(".wish-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        burstFirework(vw() * (0.25 + Math.random() * 0.5), vh() * 0.24, palettes[1], true);
+        showToast(`💖 Para ${honoreeName}: ${chip.dataset.wish}`);
+      });
+    });
+
+    // Modal de edición
+    const editModal = document.getElementById("editModal");
+    const nameInput = document.getElementById("nameInput");
+    const msgInput = document.getElementById("msgInput");
+
+    document.getElementById("editBtn").addEventListener("click", () => {
+      nameInput.value = honoreeName;
+      msgInput.value = dedicationMsg;
+      editModal.classList.add("open");
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+      editModal.classList.remove("open");
+    });
+
+    document.getElementById("saveEditBtn").addEventListener("click", () => {
+      if (nameInput.value.trim()) honoreeName = nameInput.value.trim();
+      if (msgInput.value.trim()) dedicationMsg = msgInput.value.trim();
+      syncUI();
+      editModal.classList.remove("open");
+      if (isPlaying) playCurrentTrack();
+      showToast("✨ Dedicatoria actualizada");
+    });
+  </script>
+</body>
+</html>
